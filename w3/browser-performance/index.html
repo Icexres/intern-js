@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Performance</title>
+</head>
+<body>
+
+  <button id="run">Run Test</button>
+  <div id="container"></div>
+
+  <script>
+    const button = document.getElementById("run");
+    const container = document.getElementById("container");
+
+    button.addEventListener("click", () => {
+      console.time("DOM updates");
+
+      for (let i = 0; i < 10_000; i++) {
+        const element = document.createElement("p");
+
+        element.textContent = `Item ${i}`;
+
+        container.appendChild(element);
+      }
+
+      console.timeEnd("DOM updates");
+    });
+  </script>
+
+</body>
+
+</html>
